@@ -1,5 +1,6 @@
 import { useState, useEffect, useCallback, type ReactNode } from "react";
 import { AuthContext } from "../contexts/AuthContext";
+export { useAuth } from "../contexts/AuthContext";
 import { api } from "../api/api";
 import type { AuthUser, LoginResponse, RegisterResponse, MeResponse } from "../types";
 
