@@ -8,11 +8,23 @@ export default defineConfig({
     federation({
       name: "mfe_auth",
       filename: "remoteEntry.js",
-      // Componentes expostos para o Shell consumir
       exposes: {
+        "./AuthProvider": "./src/providers/AuthProvider",
         "./LoginPage": "./src/pages/LoginPage",
+        "./RegisterPage": "./src/pages/RegisterPage",
+        "./ProfilePage": "./src/pages/ProfilePage",
+        "./AdminPanel": "./src/pages/AdminPanel",
+        "./AuthGuard": "./src/components/AuthGuard",
       },
-      shared: ["react", "react-dom"],
+      shared: [
+        "react",
+        "react-dom",
+        "@mui/material",
+        "@mui/icons-material",
+        "@emotion/react",
+        "@emotion/styled",
+        "react-router-dom",
+      ],
     }),
   ],
   build: {
