@@ -5,8 +5,6 @@ import {
   Typography,
   Chip,
   Box,
-  TextField,
-  Button,
   Snackbar,
   Alert,
   CircularProgress,
@@ -27,9 +25,6 @@ export default function ProfilePage() {
   const { user: authUser } = useAuth();
   const [fullUser, setFullUser] = useState<User | null>(null);
   const [loading, setLoading] = useState(true);
-  const [editing, setEditing] = useState(false);
-  const [newEmail, setNewEmail] = useState("");
-  const [saving, setSaving] = useState(false);
   const [snackbar, setSnackbar] = useState<{ open: boolean; message: string; severity: "success" | "error" }>({
     open: false,
     message: "",
@@ -42,28 +37,12 @@ export default function ProfilePage() {
       .get<UserResponse>(`/api/users/${authUser.userId}`)
       .then((res) => {
         setFullUser(res.data.data);
-        setNewEmail(res.data.data.email);
       })
       .catch(() => {
         setSnackbar({ open: true, message: "Erro ao carregar perfil", severity: "error" });
       })
       .finally(() => setLoading(false));
   }, [authUser]);
-
-  const handleSave = async () => {
-    if (!authUser || !newEmail) return;
-    setSaving(true);
-    try {
-      const res = await api.put<UserResponse>(`/api/users/${authUser.userId}`, { email: newEmail });
-      setFullUser(res.data.data);
-      setEditing(false);
-      setSnackbar({ open: true, message: "E-mail atualizado com sucesso", severity: "success" });
-    } catch {
-      setSnackbar({ open: true, message: "Erro ao atualizar e-mail", severity: "error" });
-    } finally {
-      setSaving(false);
-    }
-  };
 
   if (loading) {
     return (
@@ -107,33 +86,6 @@ export default function ProfilePage() {
                 {new Date(fullUser.created_at).toLocaleDateString("pt-BR")}
               </Typography>
             </>
-          )}
-
-          <Divider sx={{ my: 3 }} />
-
-          {!editing ? (
-            <Button variant="outlined" onClick={() => setEditing(true)}>
-              Editar E-mail
-            </Button>
-          ) : (
-            <Box>
-              <TextField
-                label="Novo E-mail"
-                type="email"
-                fullWidth
-                value={newEmail}
-                onChange={(e) => setNewEmail(e.target.value)}
-                margin="normal"
-              />
-              <Box display="flex" gap={1} mt={1}>
-                <Button variant="contained" onClick={handleSave} disabled={saving}>
-                  {saving ? <CircularProgress size={20} /> : "Salvar"}
-                </Button>
-                <Button variant="text" onClick={() => setEditing(false)}>
-                  Cancelar
-                </Button>
-              </Box>
-            </Box>
           )}
         </CardContent>
       </Card>
